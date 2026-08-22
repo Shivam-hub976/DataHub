@@ -18,30 +18,49 @@ let blogPosts = [];
 //1. Get all posts
 app.get('/posts', (req, res) => {
     res.status(200).json({message: "Get /posts - Route active: Fetching all posts"})
-})
+});
 
 //2. Get a single post by ID
 app.get('/posts/:id', (req, res) => {
     res.status(200).json({message: `Get /posts/${req.params.id}- Route active: Fetching single post`})
-})
+});
 
-//3. POST
+//3. POST a new post
 app.post('/posts', (req, res) => {
-    res.status(201).json({message: "POST /posts - Route active: Creating a new post"})
-})
+//Extract the payload sent by the client
+    const {title, content, author} = req.body;
+
+    //Create a new object to represent our blog post
+    //we use Date.now() to generate a quick, unique ID since we don't have a real database
+    const newPost = {
+        id: Date.now().toString(),
+        title: title,
+        content: content,
+        author: author
+    };
+
+    //save the new post to out in-memory database
+    blogPosts.push(newPost);
+
+    //Send a  201 Created status code and return the new post
+    res.status(201).json({
+        message: "Post created successfully",
+        post: newPost
+    });
+});
 
 //4. PUT (update) a post by ID
 app.put('/posts/:id', (req, res) => {
     res.status(200).json({message: `PUT /posts/${req.params.id} - Route active: Updating post`})
-})
+});
 
 //5. DELETE a post by ID
 app.delete('/posts/:id', (req, res) => {
     res.status(200).json({message: `DELETE /posts/${req.params.id} - Route active: Deleting post`})
-})
+});
 
 
 //Binding the server to the port
 app.listen(PORT, () => {
     console.log(`Server is successfully running on port ${PORT}`);
-})
+});
