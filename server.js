@@ -17,12 +17,16 @@ let blogPosts = [];
 
 //1. Get all posts
 app.get('/posts', (req, res) => {
-    res.status(200).json({message: "Get /posts - Route active: Fetching all posts"})
+    //Serve the entire in-memory array
+    res.status(200).json({
+        message: "Posts retrieved successfully",
+        posts: blogPosts
+    });
 });
 
 //2. Get a single post by ID
 app.get('/posts/:id', (req, res) => {
-    res.status(200).json({message: `Get /posts/${req.params.id}- Route active: Fetching single post`})
+    res.status(200).json({message: `Get /posts/${req.params.id}- Route active: Fetching single post`});
 });
 
 //3. POST a new post
@@ -51,12 +55,12 @@ app.post('/posts', (req, res) => {
 
 //4. PUT (update) a post by ID
 app.put('/posts/:id', (req, res) => {
-    res.status(200).json({message: `PUT /posts/${req.params.id} - Route active: Updating post`})
+    res.status(200).json({message: `PUT /posts/${req.params.id} - Route active: Updating post`});
 });
 
 //5. DELETE a post by ID
 app.delete('/posts/:id', (req, res) => {
-    res.status(200).json({message: `DELETE /posts/${req.params.id} - Route active: Deleting post`})
+    res.status(200).json({message: `DELETE /posts/${req.params.id} - Route active: Deleting post`});
 });
 
 
