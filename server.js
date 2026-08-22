@@ -6,6 +6,13 @@ const app = express();
 //Define the port we want our server to listen on
 const PORT = 5000;
 
+//Middleware : Allows express to automatically parse incoming JSON payloads in req.body
+app.use(express.json());
+
+//Mock Database : Act as our temporary database for the blog posts
+let blogPosts = [];
+
+
 //Rest endpoints for blog resources
 
 //1. Get all posts
