@@ -60,7 +60,18 @@ app.put('/posts/:id', (req, res) => {
 
 //5. DELETE a post by ID
 app.delete('/posts/:id', (req, res) => {
-    res.status(200).json({message: `DELETE /posts/${req.params.id} - Route active: Deleting post`});
+    //Extract the ID from the request parameters
+    const postId = req.params.id;
+
+    //Filter the array to keep only the posts that do not match the ID we want to delete
+    //Since blogPosts was declared with 'let', we can safely reassign it
+    blogPosts = blogPosts.filter(post => post.id !== postId);
+
+    //send a 200 OK status code indicating successful deletion
+    res.status(200).json({
+        message: `Post with ID ${postId} deleted successfully`,
+        posts: blogPosts
+    });
 });
 
 
