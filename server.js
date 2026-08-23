@@ -9,6 +9,26 @@ const PORT = 5000;
 //Middleware : Allows express to automatically parse incoming JSON payloads in req.body
 app.use(express.json());
 
+//Custom logging Middleware: Logs the HTTP method and URL of each incoming request
+app.use((req, res, next) => {
+    const method = req.method;
+    const url = req.url;
+
+    //Format the time as requested
+    const time = new Date().toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+
+    //Log to the server console
+    console.log(`[${method}] ${url} - ${time}`);
+
+    //Call next() to pass control to the next funtion
+    next();
+
+})
+
 //Mock Database : Act as our temporary database for the blog posts
 let blogPosts = [];
 
