@@ -2,7 +2,7 @@
 
 A robust RESTful API backend server built with Node.js and Express.
 
-**Live API URL:** [INSERT_RENDER_URL_HERE]
+**Live API URL:** [https://datahub-i0zp.onrender.com/](https://datahub-i0zp.onrender.com/)
 
 ---
 
@@ -23,6 +23,12 @@ A robust RESTful API backend server built with Node.js and Express.
 ---
 
 ### API Endpoints
+
+#### System Route
+
+| Method | Endpoint | Description                  | Body Payload |
+| ------ | -------- | ---------------------------- | ------------ |
+| `GET`  | `/`      | API welcome and health check | None         |
 
 #### Blog Posts Resource
 

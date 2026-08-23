@@ -33,6 +33,12 @@ let blogPosts = [];
 
 //Rest endpoints for blog resources
 
+//Root welcome route
+app.get('/', (req, res) => {
+    res.status(200).json({message: "Welcome to The Data Hub API!",
+    routes: "/posts, /posts/:id, /login"
+    })
+})
 //1. Get all posts
 app.get('/posts', (req, res) => {
     //Serve the entire in-memory array
