@@ -26,12 +26,10 @@ app.use((req, res, next) => {
 
     //Call next() to pass control to the next funtion
     next();
-
-})
+});
 
 //Mock Database : Act as our temporary database for the blog posts
 let blogPosts = [];
-
 
 //Rest endpoints for blog resources
 
@@ -94,6 +92,27 @@ app.delete('/posts/:id', (req, res) => {
     });
 });
 
+//Authentication endpoint
+app.post('/login', (req, res) => {
+    //Extract the credentials from the request body
+    const {username, password} = req.body || {};
+
+    //Basic validation to ensure the user actually sent credentials
+    if (!username || !password){
+        return res.status(400).json({
+            error: "Username and password are required"
+        });
+    }
+
+    //A mock json web token string that looks like a real JWT (Header.Payload.Signature)
+    const mockJwtToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.mockPayload.signature12345";
+
+    //send a 200 OK response with the mock JWT token
+    res.status(200).json({
+        message: "Login Successful",
+        token: mockJwtToken
+    });
+});
 
 //Binding the server to the port
 app.listen(PORT, () => {
